@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="The True Cost of Fashion: an educational decision game on sustainable and circular textiles, produced by ETS CULTUM and inspired by the Erasmus+ project SUSTAINIQUE." />
+  <title>The True Cost of Fashion — Visual Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper:#f1ebdd; --paper-deep:#e7dec9; --card:#fbf8f0; --ink:#1c1a17;
+      --ink-soft:#4a453c; --clay:#c0492b; --clay-dark:#9e3821; --planet:#3f6b4c;
+      --people:#2e4374; --circular:#5f4b8b; --transparent:#87623a; --profit:#b5862b;
+      --line:#c8bca0; --shadow:0 20px 55px rgba(28,26,23,.12);
+    }
+    * { box-sizing:border-box; -webkit-font-smoothing:antialiased; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; min-height:100vh; background:var(--paper); color:var(--ink); font-family:"Hanken Grotesk",sans-serif; }
+    body::before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.55; z-index:-1;
+      background-image:radial-gradient(circle at 50% 0%,rgba(192,73,43,.08),transparent 56%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E"); }
+    button { font:inherit; }
+    a { color:var(--clay); }
+    .shell { max-width:1040px; margin:auto; padding:0 20px; }
+    .header { padding:32px 0 18px; text-align:center; }
+    .kicker,.eyebrow { font-size:11px; letter-spacing:.30em; text-transform:uppercase; color:var(--ink-soft); }
+    h1,h2,h3 { font-family:"Fraunces",serif; letter-spacing:-.02em; }
+    h1 { margin:9px 0 0; font-size:clamp(42px,8vw,76px); line-height:.95; }
+    .accent { color:var(--clay); font-style:italic; }
+    .top-actions { display:flex; justify-content:center; gap:9px; flex-wrap:wrap; margin-top:18px; }
+    .ghost,.secondary,.primary { border:1px solid var(--line); padding:12px 18px; border-radius:3px; cursor:pointer; transition:.2s ease; }
+    .ghost { background:transparent; color:var(--ink-soft); padding:9px 13px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+    .secondary { background:var(--card); color:var(--ink); }
+    .primary { background:var(--clay); color:var(--paper); border-color:var(--clay); font-weight:700; }
+    button:hover { transform:translateY(-2px); box-shadow:0 10px 22px rgba(28,26,23,.12); }
+    .primary:hover { background:var(--clay-dark); }
+    main { padding:24px 0 62px; }
+    .hero { max-width:800px; margin:auto; text-align:center; animation:fadeUp .5s both; }
+    .lede { font-family:"Fraunces",serif; font-style:italic; font-size:clamp(21px,3.6vw,30px); line-height:1.28; margin:14px auto 21px; max-width:720px; }
+    .body { color:var(--ink-soft); line-height:1.72; font-size:16px; max-width:700px; margin:0 auto 18px; }
+    .feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:30px 0 26px; text-align:left; }
+    .feature { background:rgba(251,248,240,.74); border:1px solid var(--line); border-radius:4px; padding:16px; }
+    .feature strong { display:block; font-family:"Fraunces",serif; font-size:18px; margin-bottom:4px; }
+    .feature span { color:var(--ink-soft); font-size:13px; line-height:1.5; }
+    .mode-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:760px; margin:25px auto 0; text-align:left; }
+    .mode { border:1px solid var(--line); border-radius:4px; background:var(--card); padding:19px; cursor:pointer; transition:.2s ease; }
+    .mode:hover { border-color:var(--ink); transform:translateY(-3px); box-shadow:0 14px 30px rgba(28,26,23,.11); }
+    .mode h3 { margin:0 0 4px; font-size:23px; }
+    .mode p { color:var(--ink-soft); margin:0 0 12px; line-height:1.5; font-size:14px; }
+    .mode .meta { font-family:"DM Mono",monospace; font-size:11px; color:var(--clay); text-transform:uppercase; letter-spacing:.08em; }
+    .meters { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:15px 0; margin-top:24px; }
+    .meter-top,.bar-top { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+    .meter-label { font-size:10px; text-transform:uppercase; letter-spacing:.14em; font-weight:700; }
+    .meter-val,.bar-score { font-family:"DM Mono",monospace; font-size:12px; }
+    .track { height:5px; border-radius:5px; overflow:hidden; background:var(--paper-deep); margin-top:7px; }
+    .fill { height:100%; width:0; border-radius:5px; transition:width .7s cubic-bezier(.2,.7,.2,1); }
+    .game { max-width:860px; margin:auto; animation:fadeUp .45s both; }
+    .collection-head { text-align:center; margin:4px 0 20px; }
+    .collection-tag { font-size:11px; color:var(--clay); text-transform:uppercase; letter-spacing:.22em; font-weight:700; }
+    .collection-head h2 { margin:7px 0 2px; font-size:clamp(32px,5vw,50px); }
+    .order { color:var(--ink-soft); font-size:14px; font-style:italic; }
+    .progress { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin:17px auto 0; max-width:600px; }
+    .pip { width:8px; height:8px; border-radius:50%; border:1px solid var(--line); }
+    .pip.done { background:var(--ink); border-color:var(--ink); }
+    .pip.current { background:var(--clay); border-color:var(--clay); transform:scale(1.2); }
+    .question { text-align:center; margin:25px 0 19px; }
+    .question .eyebrow { color:var(--ink-soft); }
+    .question h3 { font-size:clamp(22px,3.5vw,29px); font-style:italic; font-weight:400; margin:7px 0; }
+    .question p { color:var(--ink-soft); margin:0; }
+    .options { display:grid; gap:13px; }
+    .option { border:1px solid var(--line); border-radius:4px; background:var(--card); padding:18px 19px; text-align:left; cursor:pointer; transition:.22s ease; color:var(--ink); }
+    .option:hover { border-color:var(--ink); transform:translateY(-3px); box-shadow:0 13px 28px rgba(28,26,23,.12); }
+    .option-name { font-family:"Fraunces",serif; font-weight:600; font-size:21px; }
+    .option-sub { color:var(--ink-soft); margin-top:3px; font-size:14px; line-height:1.5; }
+    .deltas { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; border-top:1px dashed var(--line); margin-top:14px; padding-top:12px; }
+    .delta { text-align:center; min-width:0; }
+    .delta-value { font-family:"DM Mono",monospace; font-size:14px; font-weight:500; }
+    .delta-label { font-size:8px; text-transform:uppercase; letter-spacing:.11em; color:var(--ink-soft); margin-top:2px; overflow:hidden; text-overflow:ellipsis; }
+    .reveal,.report { max-width:760px; margin:auto; text-align:center; animation:reveal .4s both; }
+    .reveal-card { background:var(--card); border:1px solid var(--ink); padding:30px; border-radius:4px; box-shadow:var(--shadow); }
+    .reveal h2 { margin:8px 0 7px; font-size:clamp(26px,5vw,42px); }
+    .fact { font-family:"Fraunces",serif; line-height:1.48; font-size:clamp(18px,3vw,23px); margin:13px auto 8px; max-width:650px; }
+    .source-tag { font-size:11px; color:var(--ink-soft); margin:10px 0 18px; }
+    .reveal .deltas { border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:14px 0; margin:16px 0 4px; }
+    .report { max-width:850px; }
+    .report h2 { font-size:clamp(38px,6vw,62px); margin:7px 0 2px; color:var(--clay); }
+    .report-line { font-family:"Fraunces",serif; font-size:22px; font-style:italic; margin:0 0 24px; }
+    .report-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; text-align:left; }
+    .panel { background:var(--card); border:1px solid var(--line); border-radius:4px; padding:20px; }
+    .panel h3 { font-size:23px; margin:0 0 13px; }
+    .report-bar { margin:0 0 14px; }
+    .report-bar .track { height:9px; margin:6px 0 4px; }
+    .report-bar small { color:var(--ink-soft); }
+    .report-body { color:var(--ink-soft); line-height:1.68; margin:0; }
+    .recommend { border-left:3px solid var(--planet); padding-left:12px; margin-top:14px; color:var(--ink-soft); line-height:1.58; }
+    .audit-wrap { margin-top:19px; text-align:left; overflow:auto; }
+    table { border-collapse:collapse; width:100%; background:var(--card); border:1px solid var(--line); }
+    th,td { border-bottom:1px solid var(--line); padding:10px 11px; vertical-align:top; font-size:13px; }
+    th { text-transform:uppercase; letter-spacing:.1em; font-size:10px; color:var(--ink-soft); background:var(--paper-deep); }
+    td strong { font-family:"Fraunces",serif; font-size:16px; }
+    .report-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin-top:20px; }
+    .footer { border-top:1px solid var(--line); color:var(--ink-soft); text-align:center; padding:22px 0 36px; font-size:12px; line-height:1.55; }
+    .footer small { display:block; max-width:720px; margin:8px auto 0; color:#8d8373; }
+    dialog { width:min(820px,calc(100vw - 28px)); max-height:85vh; border:1px solid var(--ink); border-radius:4px; background:var(--paper); color:var(--ink); padding:0; box-shadow:var(--shadow); }
+    dialog::backdrop { background:rgba(28,26,23,.48); }
+    .modal { padding:23px; }
+    .modal-head { display:flex; justify-content:space-between; align-items:flex-start; gap:15px; }
+    .modal h2 { font-size:30px; margin:0 0 7px; }
+    .modal p,.modal li { color:var(--ink-soft); line-height:1.6; font-size:14px; }
+    .close { border:1px solid var(--line); background:transparent; cursor:pointer; padding:7px 10px; }
+    .sources li { margin-bottom:8px; }
+    .hide { display:none!important; }
+
+    /* ---------- visual edition layer ---------- */
+    .hero { max-width:940px; }
+    .hero-visual { position:relative; min-height:330px; margin:2px auto 24px; overflow:hidden; border:1px solid var(--ink); border-radius:5px; background:#d9c9aa; box-shadow:0 24px 55px rgba(28,26,23,.16); text-align:left; }
+    .hero-visual img,.collection-image img,.question-photo img,.reveal-photo img,.mode-image img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .7s cubic-bezier(.2,.7,.2,1); }
+    .hero-visual:hover img,.collection-image:hover img,.mode:hover .mode-image img { transform:scale(1.045); }
+    .hero-visual::after,.collection-image::after,.question-photo::after,.reveal-photo::after,.mode-image::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(110deg,rgba(20,18,16,.82),rgba(20,18,16,.18) 62%,rgba(20,18,16,.28)); }
+    .hero-copy { position:absolute; inset:auto auto 0 0; z-index:2; width:min(640px,92%); padding:27px 29px 26px; color:#fffaf0; }
+    .hero-copy .eyebrow { color:#fff1dc; opacity:.86; }
+    .hero-copy h2 { margin:8px 0 6px; font-size:clamp(33px,5vw,58px); line-height:.97; }
+    .hero-copy p { margin:0; font-size:15px; line-height:1.55; max-width:580px; color:#fff8ed; }
+    .hero-stamp { position:absolute; z-index:3; right:18px; top:17px; width:94px; height:94px; border:1px solid rgba(255,250,240,.8); color:#fffaf0; border-radius:50%; display:grid; place-items:center; text-align:center; font-family:"DM Mono",monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; transform:rotate(9deg); background:rgba(28,26,23,.22); backdrop-filter:blur(5px); }
+    .visual-strip { display:grid; grid-template-columns:1.1fr .9fr .9fr; gap:8px; height:105px; margin-top:8px; }
+    .visual-strip .photo { position:relative; overflow:hidden; border-radius:4px; background:linear-gradient(135deg,var(--paper-deep),#cab68e); }
+    .visual-strip img { width:100%; height:100%; object-fit:cover; display:block; }
+    .visual-strip .photo::after { content:""; position:absolute; inset:0; background:linear-gradient(145deg,rgba(28,26,23,.08),rgba(28,26,23,.24)); }
+    .hero-labels { display:flex; flex-wrap:wrap; gap:7px; justify-content:center; margin:-4px auto 20px; }
+    .hero-label { border:1px solid var(--line); background:rgba(251,248,240,.84); border-radius:999px; padding:7px 10px; text-transform:uppercase; letter-spacing:.12em; font-size:9px; color:var(--ink-soft); }
+    .feature { position:relative; overflow:hidden; min-height:142px; }
+    .feature::before { content:""; position:absolute; width:52px; height:52px; border-radius:50%; right:-18px; top:-18px; background:rgba(192,73,43,.10); }
+    .feature .feature-no { display:block; margin-bottom:8px; color:var(--clay); font-family:"DM Mono",monospace; font-size:11px; letter-spacing:.12em; }
+    .mode { position:relative; padding:0; overflow:hidden; min-height:285px; display:flex; flex-direction:column; justify-content:flex-end; border-color:var(--ink); }
+    .mode-image { position:absolute; inset:0; background:linear-gradient(135deg,#8e6b54,#32433b); }
+    .mode-image::after { background:linear-gradient(180deg,rgba(28,26,23,.05),rgba(28,26,23,.9)); }
+    .mode-copy { position:relative; z-index:2; padding:20px; color:#fffaf0; }
+    .mode h3 { color:#fffaf0; font-size:28px; }
+    .mode p { color:rgba(255,250,240,.84); }
+    .mode .meta { display:inline-block; color:#fff2d9; border-top:1px solid rgba(255,250,240,.38); padding-top:10px; width:100%; }
+    .mode-badge { position:absolute; z-index:3; top:13px; left:13px; background:rgba(28,26,23,.74); color:#fff7e9; border:1px solid rgba(255,250,240,.55); padding:6px 8px; border-radius:2px; font-size:9px; letter-spacing:.14em; text-transform:uppercase; }
+    .mode-badge.hot { background:rgba(192,73,43,.87); }
+    .collection-cover { max-width:1000px; margin:auto; animation:fadeUp .48s both; }
+    .collection-frame { display:grid; grid-template-columns:1.08fr .92fr; min-height:520px; overflow:hidden; border:1px solid var(--ink); border-radius:5px; background:var(--card); box-shadow:var(--shadow); }
+    .collection-image { min-height:520px; position:relative; overflow:hidden; background:linear-gradient(135deg,#7d8b77,#d0b88d); }
+    .collection-image::after { background:linear-gradient(135deg,rgba(28,26,23,.12),rgba(28,26,23,.48)); }
+    .collection-number { position:absolute; z-index:2; left:20px; bottom:15px; color:#fffaf0; font-family:"Fraunces",serif; font-size:100px; line-height:.86; opacity:.9; }
+    .collection-panel { padding:34px 31px; display:flex; flex-direction:column; justify-content:center; text-align:left; }
+    .collection-panel h2 { font-size:clamp(38px,5vw,62px); line-height:.94; margin:10px 0 10px; }
+    .collection-panel .order { margin-bottom:14px; }
+    .collection-blurb { color:var(--ink-soft); font-size:16px; line-height:1.62; margin:0 0 18px; }
+    .hotspots { display:flex; flex-wrap:wrap; gap:7px; margin:4px 0 16px; }
+    .hotspot { border:1px solid var(--line); background:var(--paper); border-radius:999px; padding:7px 9px; font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-soft); }
+    .mission-line { border-top:1px solid var(--line); padding-top:15px; margin-top:3px; color:var(--ink-soft); font-size:13px; line-height:1.55; }
+    .collection-actions { display:flex; gap:9px; flex-wrap:wrap; margin-top:5px; }
+    .game { max-width:1040px; }
+    .collection-head.compact { display:grid; grid-template-columns:96px 1fr; gap:17px; align-items:center; text-align:left; margin-bottom:17px; }
+    .mini-product { width:96px; height:96px; border:1px solid var(--line); border-radius:4px; overflow:hidden; position:relative; background:var(--paper-deep); }
+    .mini-product img { width:100%; height:100%; object-fit:cover; display:block; }
+    .compact .progress { justify-content:flex-start; max-width:none; margin-top:13px; }
+    .compact h2 { margin:5px 0 1px; font-size:clamp(29px,4vw,44px); }
+    .game-layout { display:grid; grid-template-columns:minmax(245px,.72fr) minmax(0,1.28fr); gap:18px; align-items:start; }
+    .question-photo { position:sticky; top:12px; min-height:450px; overflow:hidden; border:1px solid var(--ink); border-radius:4px; background:linear-gradient(135deg,#706b5f,#c09b77); }
+    .question-photo::after { background:linear-gradient(180deg,rgba(28,26,23,.06),rgba(28,26,23,.74)); }
+    .question-photo-copy { position:absolute; z-index:2; left:17px; right:17px; bottom:16px; color:#fffaf0; }
+    .stage-icon { display:grid; place-items:center; width:47px; height:47px; border:1px solid rgba(255,250,240,.64); border-radius:50%; font-size:22px; background:rgba(28,26,23,.28); backdrop-filter:blur(4px); margin-bottom:11px; }
+    .question-photo-copy strong { font-family:"Fraunces",serif; display:block; font-size:26px; line-height:1; margin-bottom:6px; }
+    .question-photo-copy span { display:block; font-size:12px; line-height:1.45; color:rgba(255,250,240,.84); }
+    .question-panel { min-width:0; }
+    .question { background:rgba(251,248,240,.73); border:1px solid var(--line); border-radius:4px; padding:18px 18px 16px; margin:0 0 13px; text-align:left; }
+    .question h3 { margin:6px 0 5px; }
+    .question p { line-height:1.55; }
+    .option { position:relative; overflow:hidden; padding:17px 56px 16px 18px; }
+    .option::after { content:"→"; position:absolute; right:18px; top:20px; width:27px; height:27px; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; font-size:15px; transition:.22s ease; color:var(--clay); }
+    .option:hover::after { background:var(--clay); color:var(--paper); border-color:var(--clay); transform:translateX(3px); }
+    .option-index { font-family:"DM Mono",monospace; color:var(--clay); letter-spacing:.12em; font-size:10px; text-transform:uppercase; margin-bottom:5px; }
+    .option-name { font-size:20px; line-height:1.08; }
+    .reveal { max-width:1000px; }
+    .reveal-layout { display:grid; grid-template-columns:.92fr 1.08fr; overflow:hidden; border:1px solid var(--ink); border-radius:5px; background:var(--card); box-shadow:var(--shadow); text-align:left; }
+    .reveal-photo { min-height:470px; overflow:hidden; position:relative; background:linear-gradient(135deg,#8a795d,#465545); }
+    .reveal-photo::after { background:linear-gradient(180deg,rgba(28,26,23,.08),rgba(28,26,23,.72)); }
+    .reveal-photo-copy { position:absolute; z-index:2; left:20px; right:20px; bottom:18px; color:#fffaf0; }
+    .reveal-photo-copy .eyebrow { color:#ffe8cd; }
+    .reveal-photo-copy strong { display:block; margin-top:7px; font-family:"Fraunces",serif; font-size:31px; line-height:1; }
+    .reveal-card { border:0; box-shadow:none; border-radius:0; padding:31px 30px; display:flex; flex-direction:column; justify-content:center; text-align:left; }
+    .reveal .deltas { margin-top:17px; }
+    .fact { margin:13px 0 8px; }
+    .source-tag { margin:9px 0 2px; }
+    .reveal-actions { display:flex; gap:9px; flex-wrap:wrap; align-items:center; margin-top:18px; }
+    .decision-count { color:var(--ink-soft); font-family:"DM Mono",monospace; font-size:11px; letter-spacing:.05em; }
+    .report-visual { position:relative; overflow:hidden; min-height:190px; border:1px solid var(--ink); border-radius:4px; margin-bottom:18px; background:linear-gradient(135deg,#50483f,#aa8b6a); }
+    .report-visual img { width:100%; height:100%; min-height:190px; object-fit:cover; display:block; }
+    .report-visual::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(28,26,23,.72),rgba(28,26,23,.15)); }
+    .report-visual-copy { position:absolute; z-index:2; left:21px; bottom:18px; color:#fffaf0; text-align:left; }
+    .report-visual-copy strong { display:block; font-family:"Fraunces",serif; font-size:34px; margin-top:5px; }
+    .visual-credit { font-size:10px; color:#958878; margin-top:8px; text-align:center; }
+    .image-fallback::before { content:"EDITORIAL IMAGE"; position:absolute; inset:0; display:grid; place-items:center; font-family:"DM Mono",monospace; font-size:10px; letter-spacing:.24em; color:rgba(255,250,240,.7); background:linear-gradient(135deg,#454f43,#bf7d5d); }
+    .image-fallback img { visibility:hidden; }
+    @keyframes floatIn { from{opacity:0;transform:translateY(16px) scale(.985)} to{opacity:1;transform:none} }
+    .collection-frame,.question-photo,.question-panel,.reveal-layout { animation:floatIn .52s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes fadeUp { from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none} }
+    @keyframes reveal { from{opacity:0; transform:scale(.975)} to{opacity:1; transform:none} }
+    @media (max-width:760px) {
+      .feature-grid,.mode-grid,.report-grid,.collection-frame,.game-layout,.reveal-layout { grid-template-columns:1fr; }
+      .hero-visual { min-height:315px; }
+      .hero-copy { padding:21px 19px; }
+      .hero-stamp { width:72px; height:72px; right:10px; top:10px; font-size:8px; }
+      .visual-strip { height:82px; }
+      .collection-image { min-height:260px; }
+      .collection-frame { min-height:0; }
+      .collection-panel { padding:24px 20px; }
+      .question-photo { position:relative; min-height:190px; }
+      .question-photo-copy strong { font-size:24px; }
+      .collection-head.compact { grid-template-columns:74px 1fr; gap:12px; }
+      .mini-product { width:74px; height:74px; }
+      .reveal-photo { min-height:225px; }
+      .meters { gap:7px; }
+      .meter-label { font-size:8px; letter-spacing:.07em; }
+      .meter-val { font-size:10px; }
+      .deltas { gap:1px; }
+      .delta-value { font-size:12px; }
+      .delta-label { font-size:7px; letter-spacing:.04em; }
+      .reveal-card { padding:23px 17px; }
+      .shell { padding:0 14px; }
+    }
+    @media print {
+      .top-actions,.meters,.report-actions,.footer,.audit-toggle,.visual-credit { display:none!important; }
+      .collection-image,.question-photo,.reveal-photo,.report-visual { display:none!important; }
+      body { background:white; }
+      body::before { display:none; }
+      .report { max-width:none; }
+      .panel,table { break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <div class="kicker">An educational decision game · sustainable fashion edition</div>
+      <h1>The <span class="accent">True Cost</span> of Fashion</h1>
+      <div class="top-actions">
+        <button class="ghost" id="aboutBtn">How it works</button>
+        <button class="ghost" id="sourcesBtn">Evidence & sources</button>
+        <button class="ghost hide" id="restartTop">Restart</button>
+      </div>
+      <section class="meters hide" id="meters" aria-label="Live impact dashboard"></section>
+    </header>
+
+    <main id="app"></main>
+
+    <footer class="footer">
+      Inspired by the Erasmus+ project <strong>SUSTAINIQUE</strong> · Fostering sustainable textile education and entrepreneurship<br>
+      Produced by <strong>ETS CULTUM</strong> — <a href="https://www.cultum.org" target="_blank" rel="noreferrer">www.cultum.org</a><br><span style="font-size:10px">Visual edition · editorial photography delivered through Unsplash image URLs</span>
+      <small>This educational simulation simplifies complex supply-chain decisions. Scores are illustrative: they are designed to encourage critical discussion, not to substitute a full life-cycle assessment or social audit.</small>
+    </footer>
+  </div>
+
+  <dialog id="aboutModal">
+    <div class="modal">
+      <div class="modal-head"><div><div class="eyebrow">Educator note</div><h2>How the game works</h2></div><button class="close" data-close="aboutModal">Close</button></div>
+      <p>You are the creative director of a growing fashion label. Every product forces trade-offs across five dimensions: environmental pressure, worker wellbeing, circular design, traceability and profit. The objective is not to maximise one score in isolation, but to build a viable collection that accounts for the costs commonly hidden from the price tag.</p>
+      <p>The <strong>classroom sprint</strong> includes 18 decisions and works well as an introduction. The <strong>full supply-chain challenge</strong> includes all 36 decisions and ends with a printable socio-environmental report card and a complete decision audit.</p>
+    </div>
+  </dialog>
+
+  <dialog id="sourcesModal">
+    <div class="modal">
+      <div class="modal-head"><div><div class="eyebrow">Evidence base</div><h2>Sources and further reading</h2></div><button class="close" data-close="sourcesModal">Close</button></div>
+      <p>The game uses short, classroom-friendly fact cards. The statements are intentionally concise and should be read alongside the underlying sources.</p>
+      <ol class="sources">
+        <li><strong>European Environment Agency (EEA):</strong> Textiles — environmental and climate pressures from European consumption. <a target="_blank" rel="noreferrer" href="https://www.eea.europa.eu/en/topics/in-depth/textiles">Open source</a></li>
+        <li><strong>EEA:</strong> Circularity of the EU textiles value chain in numbers. <a target="_blank" rel="noreferrer" href="https://www.eea.europa.eu/en/analysis/publications/circularity-of-the-eu-textiles-value-chain-in-numbers">Open source</a></li>
+        <li><strong>European Parliament:</strong> Fast fashion: EU laws for sustainable textile consumption. <a target="_blank" rel="noreferrer" href="https://www.europarl.europa.eu/topics/en/article/20201208STO93327/fast-fashion-eu-laws-for-sustainable-textile-consumption">Open source</a></li>
+        <li><strong>UN Environment Programme (UNEP):</strong> Sustainable and circular textiles. <a target="_blank" rel="noreferrer" href="https://www.unep.org/topics/chemicals-and-pollution-action/circularity-sectors/sustainable-and-circular-textiles">Open source</a></li>
+        <li><strong>UNEP:</strong> Minimizing fashion's environmental footprint. <a target="_blank" rel="noreferrer" href="https://www.unep.org/annualreport/2025/stories/minimizing-fashions-environmental-footprint">Open source</a></li>
+        <li><strong>International Labour Organization (ILO):</strong> The Rana Plaza disaster ten years on. <a target="_blank" rel="noreferrer" href="https://webapps.ilo.org/infostories/en-GB/Stories/Country-Focus/rana-plaza.html">Open source</a></li>
+        <li><strong>EEA:</strong> PFAS in textiles in Europe's circular economy. <a target="_blank" rel="noreferrer" href="https://www.eea.europa.eu/en/analysis/publications/pfas-in-textiles-in-europes-circular-economy">Open source</a></li>
+        <li><strong>EEA:</strong> Microplastics from textiles: towards a circular economy for textiles in Europe. <a target="_blank" rel="noreferrer" href="https://www.eea.europa.eu/en/analysis/publications/microplastics-from-textiles-towards-a-circular-economy-for-textiles-in-europe">Open source</a></li>
+      </ol>
+    </div>
+  </dialog>
+
+<script>
+const METRICS = [
+  ["planet","Planet","var(--planet)"], ["people","People","var(--people)"],
+  ["circularity","Circularity","var(--circular)"], ["transparency","Traceability","var(--transparent)"],
+  ["profit","Profit","var(--profit)"]
+];
+
+const VISUALS = {
+ hero:{ image:"https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1800&q=84", image2:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80", image3:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80", image4:"https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80" },
+ "The Everyday T-Shirt":{ image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=84", label:"Essential 01", blurb:"The simplest garment is never simple. Fibre, dyeing, labour, packaging and communication all accumulate behind a familiar wardrobe basic.", hotspots:["Cotton","Dyeing","Labour","Packaging","Claims"], mission:"Build an accessible everyday product without treating low price as permission to ignore hidden costs." },
+ "The Blue Jeans":{ image:"https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=1200&q=84", label:"Denim 02", blurb:"Denim concentrates some of fashion's hardest questions: water demand, finishing chemistry, occupational health and the possibility of repair-led business models.", hotspots:["Water","Indigo","Finishing","Hardware","Repair"], mission:"Keep an iconic staple commercially attractive while redesigning the processes that make it resource-intensive." },
+ "The Winter Coat":{ image:"https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?auto=format&fit=crop&w=1200&q=84", label:"Outerwear 03", blurb:"A coat has a long material story: synthetic fibres, insulation, waterproof chemistry, multiple suppliers and the question of whether one product can serve for years.", hotspots:["Synthetics","PFAS","Insulation","Traceability","Longevity"], mission:"Create a premium outer layer whose value comes from durability rather than planned obsolescence." },
+ "The Everyday Trainer":{ image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=84", label:"Footwear 04", blurb:"A trainer is a compact supply chain with many bonded components. Comfort and style must be reconciled with material complexity, repair and end-of-life design.", hotspots:["Rubber","Adhesives","Components","Packaging","Take-back"], mission:"Design a high-volume shoe that is desirable, traceable and less difficult to recover after use." },
+ "The Occasion Dress":{ image:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=1200&q=84", label:"Occasion 05", blurb:"An event garment can have a very short active life. The challenge is to rethink glamour through materials, production discipline, rental and repeated use.", hotspots:["Fibre","Craft","Deadstock","Rental","Care"], mission:"Make elegance compatible with repeated wear rather than a single photograph and a forgotten wardrobe." },
+ "The Active Leggings":{ image:"https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=84", label:"Activewear 06", blurb:"Performance clothing exposes the tensions between stretch, synthetic fibres, microplastic shedding, comfort and realistic circular solutions.", hotspots:["Elastane","Microfibres","Performance","Washing","Recovery"], mission:"Build an activewear line that performs well while communicating honestly about unresolved material trade-offs." }
+};
+const STAGE_ICONS = [
+ ["fibre","✦"],["denim","✦"],["shell","✦"],["upper","✦"],["fabric","✦"],
+ ["factory","⌂"],["made","⌂"],["assembly","⌂"],["supplier","⌂"],
+ ["colour","◒"],["finish","◒"],["indigo","◒"],["chemistry","◒"],
+ ["packaging","□"],["hardware","⚙"],["sole","⚙"],["construction","⚙"],
+ ["sales","↻"],["business","↻"],["after","↻"],["care","↻"],["end-of-life","↻"],
+ ["page","◎"],["campaign","◎"],["claim","◎"],["passport","◎"],
+ ["ship","⇢"],["logistics","⇢"],["transport","⇢"]
+];
+function art(g=garment()){ return VISUALS[g?.name] || VISUALS.hero; }
+function iconFor(title=""){ const t=title.toLowerCase(); return (STAGE_ICONS.find(([key])=>t.includes(key))||["","✧"])[1]; }
+function imageTag(src,alt="Fashion editorial image"){ return `<img src="${src}" alt="${alt}" loading="lazy" onerror="this.parentElement.classList.add('image-fallback')">`; }
+function hotspotHTML(items=[]){ return items.map(x=>`<span class="hotspot">${x}</span>`).join(""); }
+
+const clamp = n => Math.max(0,Math.min(100,n));
+const money = n => "€" + Math.round(n).toLocaleString("en-GB");
+const d = (planet,people,circularity,transparency,profit) => ({planet,people,circularity,transparency,profit});
+const option = (label,sub,delta,fact,source) => ({label,sub,delta,fact,source});
+const stage = (title,prompt,context,options) => ({title,prompt,context,options});
+
+const GARMENTS = [
+ { name:"The Everyday T-Shirt", order:"Order: 10,000 units · your accessible best-seller", stages:[
+  stage("Choose the fibre","Where does the cloth come from?","Start with the fibre: the first decision shapes land, water, chemical and labour pressures.",[
+   option("Conventional cotton","Low cost and familiar sourcing.",d(-16,-4,-5,-4,42000),"A cotton T-shirt may require around 2,700 litres of fresh water to produce. The lowest purchase price rarely captures pressure on land and water.","European Parliament"),
+   option("Organic cotton","No synthetic pesticides or fertilisers.",d(8,8,2,4,23000),"Organic systems can reduce exposure to synthetic pesticides and support soil health, but credible claims still depend on certification and supply-chain evidence.","EEA · UNEP"),
+   option("Recycled-cotton blend","Textile offcuts blended with fresh fibre.",d(12,3,15,6,29000),"Recycled fibres can reduce demand for virgin materials. Cotton fibres shorten through recycling, so blends are often used to preserve performance.","EEA")
+  ]),
+  stage("Choose the factory","Who cuts and sews it?","A small difference in unit cost can conceal a major difference in working conditions.",[
+   option("Lowest-bid factory, no audit","Maximum margin. Minimum visibility.",d(-3,-22,-3,-18,32000),"The collapse of Rana Plaza in Bangladesh on 24 April 2013 killed more than 1,100 people, mostly garment workers. It remains a warning against opaque, unsafe sourcing.","ILO"),
+   option("Audited supplier with wage roadmap","Independent checks and corrective actions.",d(2,17,1,15,11000),"Audits alone are not a magic solution, but transparent purchasing practices, worker voice and funded corrective actions are essential foundations for safer supply chains.","ILO"),
+   option("Regional social atelier","Higher unit cost and a shorter chain.",d(5,14,3,16,-3000),"Shorter chains can preserve skills and improve visibility. Local production is not automatically fair, but it can make relationships easier to inspect and improve.","EEA · ILO")
+  ]),
+  stage("Choose the colour","How is it dyed and finished?","Dyeing gives products identity, but water and chemistry must be managed.",[
+   option("Conventional dyeing with weak controls","Fast, vivid and inexpensive.",d(-15,-7,-3,-10,16000),"Textile dyeing is a major source of water pollution. Wastewater treatment and chemical management are not optional extras.","UNEP"),
+   option("Closed-loop, low-impact dyeing","Recycle water and control chemicals.",d(12,5,4,8,5000),"Closed-loop systems can lower water demand and reduce chemical releases when properly operated and verified.","UNEP · EEA"),
+   option("Undyed capsule line","Let the fibre keep its natural tone.",d(14,2,8,6,7000),"Skipping dyeing avoids a resource-intensive production stage and can turn restraint into a recognisable design choice.","UNEP")
+  ]),
+  stage("Choose the packaging","How does the T-shirt reach the customer?","Packaging is a small item multiplied by thousands of units.",[
+   option("Individual plastic wrap + oversized mailer","Cheap, standard and disposable.",d(-8,-1,-7,-3,9000),"Single-use packaging adds material demand to every sale. Avoidable packaging is one of the easiest impacts for a brand to reduce.","UNEP"),
+   option("Minimal recycled-paper packaging","Right-sized and recyclable.",d(6,1,7,4,3000),"Reducing packaging first, then choosing recycled and recyclable formats, follows the logic of waste prevention.","UNEP"),
+   option("Reusable delivery sleeve for online orders","A returnable pack with clear instructions.",d(8,1,12,5,-1000),"Reuse systems can work when return logistics are simple enough for customers and the packaging survives enough cycles.","EEA")
+  ]),
+  stage("Choose the sales rhythm","How long is this T-shirt meant to stay relevant?","The product is not sustainable if its business model depends on rapid disposal.",[
+   option("Weekly drops and artificial scarcity","Keep the feed moving.",d(-15,-4,-16,-3,28000),"Fast fashion accelerates production and shortens use. UNEP reports that global clothing production doubled between 2000 and 2015 while garment use duration fell.","UNEP"),
+   option("Durable permanent basic","Sell continuity rather than novelty.",d(11,3,12,5,11000),"Designing products for longer use reduces the need for replacement and makes quality part of the value proposition.","EEA"),
+   option("Repair and take-back programme","Keep garments in circulation.",d(14,5,18,8,5000),"Repair, reuse and recycling are core elements of a more circular textile system. Design choices determine whether these services are practical.","EEA")
+  ]),
+  stage("Choose the product page","What can the buyer actually verify?","A sustainability statement is useful only when it is specific enough to test.",[
+   option("Green collection badge with no evidence","A broad claim and a leaf icon.",d(-3,-3,-2,-20,8000),"Vague claims can hide trade-offs and create greenwashing risk. Good communication explains what changed, what did not and how the claim is supported.","EEA"),
+   option("Supplier list + fibre certificates","Show what is known and documented.",d(2,5,4,16,2000),"Traceability does not solve every impact, but it gives buyers and partners a basis for accountability and improvement.","EEA"),
+   option("Digital product passport pilot","Materials, care, repair and end-of-life guidance.",d(5,6,9,20,-2000),"A product passport can connect design, use, repair and end-of-life information, turning transparency into a practical circularity tool.","EEA")
+  ])
+ ]},
+ { name:"The Blue Jeans", order:"Order: 5,000 units · the wardrobe staple", stages:[
+  stage("Choose the denim","Denim is thirsty. Where do you start?","The fibre decision dominates much of a jean's footprint.",[
+   option("Virgin cotton denim","Classic and cheap to source.",d(-15,-4,-6,-4,52000),"UNEP has estimated that a typical pair of jeans can require around 2,000 gallons of water. Fibre sourcing is therefore a strategic choice, not a minor detail.","UNEP"),
+   option("Organic + recycled cotton denim","Lower virgin-material demand.",d(12,6,14,6,27000),"Blending recycled and organic inputs can reduce demand for virgin fibre while maintaining performance.","EEA"),
+   option("Hemp-cotton blend","A durable alternative fibre blend.",d(13,4,10,5,22000),"Diversifying fibres can reduce over-dependence on conventional cotton. The overall benefit still depends on cultivation, processing, durability and traceability.","EEA · UNEP")
+  ]),
+  stage("Choose the distressed finish","How do you create a worn-in look?","A style detail can become an occupational-health issue.",[
+   option("Manual sandblasting","Cheap vintage effect.",d(-5,-24,-4,-11,30000),"Manual sandblasting has been linked to silicosis among garment workers. A visual effect is not worth preventable lung disease.","ILO"),
+   option("Laser and ozone finishing","Similar look with safer technology.",d(7,13,6,7,12000),"Alternative finishing technologies can reduce hazardous exposure and lower water use when well managed.","UNEP"),
+   option("Raw denim","Let wear create the patina.",d(11,12,12,6,7000),"Raw denim removes industrial finishing steps and reframes ageing as a feature rather than a flaw.","UNEP")
+  ]),
+  stage("Choose the indigo process","How is the colour applied?","The iconic colour is also a chemical-management challenge.",[
+   option("Open-vat dyeing with limited wastewater control","Proven, cheap and dirty.",d(-17,-9,-5,-10,15000),"Poorly controlled dyeing can contaminate waterways used by neighbouring communities.","UNEP"),
+   option("Water-efficient indigo process","Invest in process optimisation.",d(13,5,5,8,5000),"Innovation can reduce water and chemical use, but performance claims should be documented rather than assumed.","UNEP · EEA"),
+   option("Small-batch natural indigo line","Craft positioning with limited volumes.",d(10,6,6,10,3000),"Natural inputs can support a craft narrative, but responsible production still requires evidence on land, water and processing.","EEA")
+  ]),
+  stage("Choose the hardware","What holds the jeans together?","Circularity is affected by details: buttons, rivets, thread and labels.",[
+   option("Mixed trims with no disassembly plan","Standard components, hard to separate.",d(-3,-1,-11,-4,7000),"A product can be durable yet difficult to recycle if trims and fibre blends are not considered at design stage.","EEA"),
+   option("Standardised removable hardware","Design for repair and disassembly.",d(4,2,11,6,2000),"Repairable construction extends use and makes material recovery more realistic.","EEA"),
+   option("Repair kit included","Buttons, thread and clear repair guidance.",d(5,3,15,8,-1000),"Small design interventions can help people keep garments in use instead of discarding them after a minor failure.","EEA")
+  ]),
+  stage("Choose the business model","What happens after the first sale?","Denim is especially suitable for longer-life services.",[
+   option("Trend-led seasonal replacement","Sell a new wash every few weeks.",d(-13,-2,-16,-3,26000),"Overproduction and short use periods undermine gains made elsewhere in the supply chain.","UNEP"),
+   option("Lifetime repair guarantee","Fix zips, seams and buttons.",d(11,5,17,8,10000),"Repair services make durability visible and can strengthen loyalty while keeping products in active use.","EEA"),
+   option("Branded resale programme","Buy back, grade and resell.",d(12,4,18,11,7000),"Reuse preserves more of a garment's existing value than premature disposal and can create a new relationship with customers.","EEA")
+  ]),
+  stage("Choose the campaign","How do you communicate the denim line?","A powerful story can educate or oversimplify.",[
+   option("One dramatic statistic, no methodology","Make it viral first.",d(-2,-1,-3,-15,9000),"Sustainability claims need context. A single number can mislead when boundaries and assumptions are hidden.","EEA"),
+   option("Explain hotspots and limitations","Show where improvement is strongest and where work remains.",d(3,5,4,15,2500),"Credible communication includes limits, not just achievements.","EEA"),
+   option("Invite customers into a repair challenge","Turn learning into action.",d(4,4,11,10,2000),"Education becomes more useful when it leads to practical habits such as care, repair and reuse.","UNEP")
+  ])
+ ]},
+ { name:"The Winter Coat", order:"Order: 2,000 units · the high-margin hero", stages:[
+  stage("Choose the shell and fill","Warmth has a chemistry of its own.","Coats must perform for years, which makes durability and material choices decisive.",[
+   option("Virgin polyester shell + synthetic fill","Light, cheap and fossil-based.",d(-16,-2,-7,-4,61000),"Synthetic textiles rely on fossil-based materials and can release microfibres during manufacturing, use and end of life.","EEA"),
+   option("Recycled polyester shell","Use recycled input and verify the claim.",d(10,2,10,7,37000),"Recycled content can reduce demand for virgin inputs, but the product should still be designed for durability and future recovery.","EEA"),
+   option("Durable wool shell + certified fill","Premium materials with welfare requirements.",d(5,6,7,9,29000),"Natural fibres are not impact-free. Strong sourcing standards and long use are essential to justify premium materials.","EEA")
+  ]),
+  stage("Choose the manufacturing model","A coat passes through many hands.","Complex products increase the importance of supplier visibility.",[
+   option("Opaque subcontracting chain","Lowest bid wins.",d(-4,-21,-4,-19,35000),"Long, opaque chains can make it harder to identify abuses and implement corrective action.","ILO"),
+   option("Transparent certified supplier network","Name facilities and monitor risks.",d(3,17,3,17,13000),"Traceability supports due diligence: it helps a brand understand where risks occur and who must act.","ILO · EEA"),
+   option("Regional manufacturing hub","Short chain and skilled jobs.",d(7,12,4,14,5000),"Nearer production can improve oversight and reduce some transport needs, although the full footprint still depends on materials and energy.","EEA")
+  ]),
+  stage("Choose the water-repellent finish","How do you keep rain out?","Technical performance must be balanced with chemical safety and circularity.",[
+   option("PFAS-based finish","High performance, persistent chemistry.",d(-18,-9,-9,-9,17000),"PFAS have been used to repel water, oil and dirt. The EEA warns that their persistence and health impacts can create barriers to reuse and recycling.","EEA"),
+   option("PFAS-free durable water repellent","Cleaner chemistry for everyday use.",d(12,5,6,8,6000),"The EEA notes that PFAS use is not technically necessary for most textile applications and feasible alternatives exist for many uses.","EEA"),
+   option("Re-waxable finish","A serviceable, long-life approach.",d(12,3,13,7,4000),"A finish that can be renewed encourages maintenance rather than replacement.","EEA")
+  ]),
+  stage("Choose the quality standard","How long must the coat last?","Durability only works when it is designed and tested.",[
+   option("One-season construction","Fast margins, short useful life.",d(-13,-3,-15,-3,26000),"A disposable coat wastes the material, labour and energy already invested in a complex product.","EEA"),
+   option("Timeless design + stress testing","Reinforce high-wear areas.",d(12,4,15,6,10000),"Longer use is one of the clearest ways to reduce the need for new production.","EEA"),
+   option("Modular lining and replaceable parts","Repair the damaged component, not the whole coat.",d(13,4,18,9,4000),"Modularity makes maintenance practical and can extend a product's useful life.","EEA")
+  ]),
+  stage("Choose the service model","One purchase, or many seasons of value?","A high-value product can support circular services.",[
+   option("Seasonal clearance and disposal","Move unsold stock quickly.",d(-12,-2,-13,-6,23000),"Unsold and returned textiles that are destroyed generate impacts without ever serving their intended purpose.","EEA"),
+   option("Repair and reproofing service","Maintain performance for years.",d(12,6,16,9,9000),"Maintenance services protect the value already embedded in the coat.","EEA"),
+   option("Rental for occasional-use customers","Increase utilisation of premium products.",d(10,4,14,8,7000),"Rental can make sense for durable garments used infrequently, provided cleaning and logistics are managed carefully.","EEA")
+  ]),
+  stage("Choose the label","What care guidance do you provide?","Use-phase choices affect the product's real lifetime.",[
+   option("Minimal care label","Comply and move on.",d(-2,-1,-4,-5,4000),"Poor care guidance can shorten product life and increase unnecessary washing or replacement.","EEA"),
+   option("Clear care and reproofing guide","Explain how to maintain performance.",d(4,2,11,9,1000),"Useful instructions can extend use and reduce avoidable impacts.","EEA"),
+   option("QR repair map + parts ordering","Turn aftercare into a service.",d(5,4,15,14,-1000),"Accessible repair information helps circular design function after the point of sale.","EEA")
+  ])
+ ]},
+ { name:"The Everyday Trainer", order:"Order: 4,000 pairs · your cross-category test", stages:[
+  stage("Choose the upper","What is the trainer made from?","Shoes combine several materials, which makes design for durability and disassembly difficult.",[
+   option("Virgin synthetic upper","Cheap, light and conventional.",d(-14,-2,-8,-5,49000),"Fossil-based synthetic materials create upstream impacts and complicate end-of-life recovery.","EEA"),
+   option("Recycled synthetic upper","Reduce demand for virgin input.",d(9,2,8,7,31000),"Recycled content can be an improvement when it is documented and paired with durability.","EEA"),
+   option("Low-impact textile upper","A mono-material-focused design.",d(10,3,12,8,27000),"Reducing material complexity can improve repairability and make future recovery more realistic.","EEA")
+  ]),
+  stage("Choose the sole attachment","How do the parts come together?","A strong bond can make disassembly almost impossible.",[
+   option("Permanent mixed adhesives","Fast assembly, difficult end of life.",d(-4,-2,-15,-4,18000),"Products assembled from inseparable materials are harder to repair and recycle.","EEA"),
+   option("Durable low-impact adhesive system","Improve chemistry and document testing.",d(4,2,4,7,8000),"Better chemistry can reduce harm, but durability must remain high enough to avoid early replacement.","EEA"),
+   option("Designed-for-disassembly construction","Separate key parts at end of life.",d(8,3,18,10,2000),"Design for disassembly is a practical bridge between product design and material recovery.","EEA")
+  ]),
+  stage("Choose the factory relationship","How do you manage a complex supplier chain?","Footwear often involves multiple specialist suppliers.",[
+   option("Price-only tender","Choose the cheapest package.",d(-3,-18,-4,-17,28000),"Price-only purchasing can transfer pressure down the chain and weaken suppliers' ability to improve conditions.","ILO"),
+   option("Long-term supplier partnership","Plan improvements and monitor conditions.",d(2,15,3,14,10000),"Long-term relationships create more room for corrective actions, training and responsible purchasing.","ILO"),
+   option("Supplier co-design workshop","Improve repairability with factory input.",d(5,14,12,15,4000),"Workers and suppliers often understand production constraints best; involving them early can improve implementation.","ILO · EEA")
+  ]),
+  stage("Choose the launch logistics","How quickly must trainers reach stores?","Transport decisions reflect planning quality.",[
+   option("Late production + air freight","Pay carbon to rescue the deadline.",d(-17,-2,-5,-4,22000),"Rushed planning can lock a company into high-impact logistics and unstable supplier relationships.","EEA"),
+   option("Planned sea and rail freight","Build time into the launch.",d(10,2,5,5,9000),"Lower-impact logistics become easier when production schedules are realistic.","EEA"),
+   option("Regional pilot release","Test demand before scaling.",d(8,3,10,8,5000),"Smaller pilots can reduce overproduction risk and create feedback before a large rollout.","EEA")
+  ]),
+  stage("Choose the end-of-life offer","What happens to worn-out pairs?","Shoes are difficult to recycle, so honesty matters.",[
+   option("No plan beyond disposal","The customer problem starts after checkout.",d(-8,-2,-17,-9,8000),"Complex footwear can be hard to recover. Ignoring end of life leaves the problem unresolved.","EEA"),
+   option("Collection scheme with transparent limitations","Take pairs back and explain current recovery routes.",d(5,3,11,12,2000),"A take-back scheme is credible when a brand explains what is actually reused, repaired or recycled.","EEA"),
+   option("Replaceable sole pilot","Extend use before recycling is needed.",d(9,5,17,12,-2000),"Extending product life can preserve more value than focusing only on end-of-life recycling.","EEA")
+  ]),
+  stage("Choose the claim","What do you put on the box?","The strongest message may be the most precise one.",[
+   option("The world's first eco-trainer","A grand claim with no baseline.",d(-3,-2,-4,-20,7000),"Absolute sustainability claims are difficult to justify and can undermine trust.","EEA"),
+   option("Publish materials and design trade-offs","Be specific and measurable.",d(3,4,5,17,1500),"Specific information is more useful than a vague halo claim.","EEA"),
+   option("Open-source the repair guide","Let others extend product life too.",d(4,5,13,15,-1000),"Sharing repair knowledge can turn a product into a wider learning tool.","EEA")
+  ])
+ ]},
+ { name:"The Occasion Dress", order:"Order: 1,500 units · a garment at risk of under-use", stages:[
+  stage("Choose the fabric","How do you create impact without creating waste?","Occasion wear can require substantial resources for very few wears.",[
+   option("Virgin synthetic satin","Low cost and high shine.",d(-13,-2,-7,-4,44000),"Synthetic fibres rely on fossil feedstocks and can release microfibres across their lifecycle.","EEA"),
+   option("Certified lower-impact cellulosic fibre","Trace the feedstock and processing.",d(8,4,5,9,26000),"Alternative fibres can reduce some pressures, but claims should cover both raw-material sourcing and processing.","EEA"),
+   option("Deadstock fabric capsule","Use existing material with limited quantities.",d(11,3,13,8,22000),"Using existing stock can avoid new material demand, although it is not a complete long-term sourcing strategy.","EEA")
+  ]),
+  stage("Choose the embellishment","Does decoration support longevity?","Design complexity affects labour, repair and recycling.",[
+   option("Glued plastic sequins","Maximum sparkle, minimal recovery.",d(-10,-3,-15,-4,15000),"Mixed, glued embellishments can make repair and recycling difficult and increase microplastic concerns.","EEA"),
+   option("Removable embellishment module","Change the look without replacing the dress.",d(5,3,13,7,5000),"Modular decoration lets one garment serve several occasions.","EEA"),
+   option("Craft embroidery with fair labour plan","A repairable premium detail.",d(4,12,9,12,2000),"Craft work should be valued through fair purchasing and transparent labour conditions.","ILO")
+  ]),
+  stage("Choose the size strategy","Who is the product designed for?","Social sustainability includes access and real-world usability.",[
+   option("Narrow size range","Simplify production and limit inventory.",d(0,-12,-2,-3,13000),"A narrow range can exclude customers and weaken the social value of the product.","Inclusive design principle"),
+   option("Broader size range with fit testing","Invest in access and quality.",d(1,12,3,6,4000),"Inclusive fit requires design work, not just scaling patterns mechanically.","Inclusive design principle"),
+   option("Adjustable pattern system","Design the garment to adapt.",d(3,14,10,8,1000),"Adjustable construction can improve access, fit and product longevity.","Inclusive design principle")
+  ]),
+  stage("Choose the production quantity","How do you manage demand uncertainty?","Overproduction is especially risky for trend-led occasion wear.",[
+   option("Large speculative run","Secure the lowest unit price.",d(-12,-2,-13,-5,20000),"Producing garments that never reach a user wastes the resources invested in them.","EEA"),
+   option("Small batch with restock trigger","Scale only when demand is visible.",d(8,2,9,7,9000),"Smaller runs can lower unsold-stock risk while preserving the option to restock.","EEA"),
+   option("Made-to-order window","Match production more closely to demand.",d(10,4,12,10,5000),"Made-to-order models can reduce surplus, although lead times and accessibility must be managed.","EEA")
+  ]),
+  stage("Choose the access model","How many times should each dress be worn?","The most circular dress is not necessarily a newly purchased one.",[
+   option("One-event trend campaign","Sell the fantasy of a single perfect night.",d(-11,-2,-14,-4,19000),"A garment worn once carries a heavy impact per use.","EEA"),
+   option("Styling guide for repeat wear","Show several ways to use the same dress.",d(7,3,11,6,6000),"Helping people re-style garments can make repeat wear socially desirable.","EEA"),
+   option("Rental and resale platform","Keep occasion wear moving between users.",d(11,4,17,10,4000),"Rental and resale can increase utilisation for products that would otherwise sit unused.","EEA")
+  ]),
+  stage("Choose the story","What does the campaign celebrate?","Culture changes when desirability changes.",[
+   option("Newness above all","Every occasion demands a new look.",d(-7,-2,-12,-5,10000),"Marketing can accelerate consumption or normalise longer use.","UNEP"),
+   option("Repeat-wear editorial","Make visible what responsible glamour looks like.",d(6,4,12,7,3000),"Communication can challenge the idea that wearing a garment more than once is a compromise.","UNEP"),
+   option("Community styling challenge","Invite users to document creative reuse.",d(7,5,14,9,1500),"Participation can turn circularity into a shared practice rather than a private obligation.","UNEP")
+  ])
+ ]},
+ { name:"The Active Leggings", order:"Order: 6,000 units · the performance-wear finale", stages:[
+  stage("Choose the stretch fabric","Performance garments often rely on blends.","Stretch can improve use, but complex blends can block recycling.",[
+   option("Virgin polyester-elastane blend","Standard performance at low cost.",d(-15,-2,-12,-4,50000),"Synthetic blends can release microfibres and can be technically difficult to recycle.","EEA"),
+   option("Recycled polyester blend","Reduce virgin input and document content.",d(8,2,6,7,32000),"Recycled content is useful, but blend complexity and microfibre release still need attention.","EEA"),
+   option("Durable low-shed fabric pilot","Test performance, washing and wear.",d(10,3,11,11,25000),"Reducing shedding requires product testing across real use conditions, not just a marketing promise.","EEA")
+  ]),
+  stage("Choose the factory conditions","Who makes technical garments?","Performance wear still depends on people, not just technology.",[
+   option("High-pressure subcontractor","Tight deadlines and low visibility.",d(-2,-20,-3,-17,30000),"Unrealistic deadlines and low prices can increase labour risks even when a product is marketed as innovative.","ILO"),
+   option("Audited supplier with worker feedback","Combine monitoring with worker voice.",d(2,16,3,15,11000),"Worker feedback and corrective actions help move beyond paper compliance.","ILO"),
+   option("Long-term supplier innovation partnership","Improve labour and product performance together.",d(4,17,10,17,5000),"Stable relationships can create room for learning and implementation rather than last-minute fixes.","ILO")
+  ]),
+  stage("Choose the anti-odour strategy","How do you control washing demand?","A performance claim can introduce new chemical questions.",[
+   option("Heavy chemical treatment","Use a strong claim without detailed disclosure.",d(-11,-6,-4,-11,14000),"Chemical finishes need risk assessment and transparent communication; reducing washing is not automatically a net benefit if problematic chemistry is introduced.","EEA"),
+   option("Responsible chemistry + verified testing","Use only what is needed and document it.",d(7,4,4,10,5000),"Performance claims should be connected to evidence on chemistry, durability and use.","EEA"),
+   option("Care guidance + quick-dry design","Reduce washing pressure through design and behaviour.",d(9,3,8,8,3000),"Design and care guidance can reduce unnecessary washing without relying on an exaggerated chemical claim.","EEA")
+  ]),
+  stage("Choose the microfibre response","What do you tell customers about shedding?","Synthetic garments need an honest use-phase strategy.",[
+   option("Say nothing","Avoid raising a difficult issue.",d(-7,-1,-7,-16,8000),"Microfibres are released during manufacturing, wearing, washing and end of life. Silence does not solve the problem.","EEA"),
+   option("Provide washing guidance","Recommend lower-friction care and longer use.",d(5,2,7,9,2000),"Care choices can influence shedding and product life, though they cannot eliminate the issue completely.","EEA"),
+   option("Fund low-shed testing and filtration education","Treat the issue as an innovation priority.",d(8,3,11,14,-1000),"A credible response combines product improvement, testing and customer information.","EEA")
+  ]),
+  stage("Choose the commercial model","How do you avoid disposable activewear?","Performance clothing should survive repeated use.",[
+   option("Influencer micro-drops","Constant new colours and urgency.",d(-12,-3,-14,-3,24000),"Fast release cycles can turn functional clothing into short-lived content.","UNEP"),
+   option("Core collection with replacement guarantee","Reward durability.",d(10,4,13,7,9000),"Quality guarantees align the brand with longer use.","EEA"),
+   option("Repair, resale and take-back pilot","Test a circular service for technical wear.",d(11,5,16,11,5000),"Complex garments require experimentation: not every route is easy, but transparent pilots can create learning.","EEA")
+  ]),
+  stage("Choose your final statement","What did your brand learn?","The final campaign reveals your leadership style.",[
+   option("We are already sustainable","Declare victory.",d(-3,-3,-4,-20,9000),"Sustainability is a continuous improvement process. Declaring perfection can stop the questions a responsible brand still needs to ask.","EEA · UNEP"),
+   option("Publish targets and progress gaps","Show a practical improvement roadmap.",d(4,5,6,17,2000),"Targets are more credible when progress and remaining gaps are visible.","EEA"),
+   option("Invite schools and customers to audit the journey","Turn the supply chain into a learning space.",d(5,7,11,19,-1000),"Education supports change when it equips people to ask better questions and recognise trade-offs.","UNEP")
+  ])
+ ]}
+];
+
+let state = { screen:"intro", mode:"full", garments:[], gi:0, si:0, scores:{planet:50,people:50,circularity:50,transparency:50,profit:0}, log:[] };
+const app = document.getElementById("app");
+const meters = document.getElementById("meters");
+const restartTop = document.getElementById("restartTop");
+
+function metricScore(key){ return key === "profit" ? clamp(Math.round(state.scores.profit/5200)) : state.scores[key]; }
+function totalStages(){ return state.garments.reduce((sum,g)=>sum+g.stages.length,0); }
+function doneStages(){ return state.garments.slice(0,state.gi).reduce((sum,g)=>sum+g.stages.length,0)+state.si; }
+function garment(){ return state.garments[state.gi]; }
+function currentStage(){ return garment()?.stages[state.si]; }
+function fmtDelta(key,v){ if(key==="profit") return (v>=0?"+":"−")+"€"+Math.abs(v/1000)+"k"; return (v>0?"+":"")+v; }
+function meterHTML(){ return METRICS.map(([key,label,color])=>`<div><div class="meter-top"><span class="meter-label" style="color:${color}">${label}</span><span class="meter-val">${key==="profit"?money(state.scores.profit):metricScore(key)}</span></div><div class="track"><div class="fill" style="width:${metricScore(key)}%;background:${color}"></div></div></div>`).join(""); }
+function deltasHTML(delta){ return METRICS.map(([key,label,color])=>`<div class="delta"><div class="delta-value" style="color:${color}">${fmtDelta(key,delta[key])}</div><div class="delta-label">${label}</div></div>`).join(""); }
+function pipsHTML(){ const t=totalStages(),done=doneStages(); return Array.from({length:t},(_,i)=>`<span class="pip ${i<done?"done":i===done?"current":""}"></span>`).join(""); }
+function updateChrome(){ const playing=state.screen!=="intro"; meters.classList.toggle("hide",!playing || state.screen==="report"); restartTop.classList.toggle("hide",!playing); if(!meters.classList.contains("hide")) meters.innerHTML=meterHTML(); }
+
+function intro(){
+ app.innerHTML=`<section class="hero">
+  <div class="hero-visual">
+   ${imageTag(VISUALS.hero.image,"Clothing rack and fashion collection")}
+   <div class="hero-stamp">Interactive<br>fashion<br>lab</div>
+   <div class="hero-copy"><div class="eyebrow">Visual interactive edition</div><h2>Build the label.<br>Face the bill.</h2><p>Every product looks clean on the rack. Your decisions reveal the water, labour, chemistry, waste and margins hidden behind it.</p></div>
+  </div>
+  <div class="visual-strip">
+   <div class="photo">${imageTag(VISUALS.hero.image2,"T-shirt detail")}</div>
+   <div class="photo">${imageTag(VISUALS.hero.image3,"Trainer detail")}</div>
+   <div class="photo">${imageTag(VISUALS.hero.image4,"Denim detail")}</div>
+  </div>
+  <div class="hero-labels"><span class="hero-label">6 products</span><span class="hero-label">36 decisions</span><span class="hero-label">5 live indicators</span><span class="hero-label">Printable audit</span></div>
+  <p class="lede">Every garment hides a bill that the price tag never shows — in land, water, carbon, chemicals, waste and the lives of the people who make it.</p>
+  <p class="body">You are the creative director of a new fashion label. Build a collection that can survive commercially without exporting its costs to workers, communities and the planet. Each decision moves five indicators at once: <strong>Planet</strong>, <strong>People</strong>, <strong>Circularity</strong>, <strong>Traceability</strong> and <strong>Profit</strong>.</p>
+  <div class="feature-grid">
+   <div class="feature"><span class="feature-no">01 / DECIDE</span><strong>Real trade-offs</strong><span>There is no perfect button. The goal is to recognise hidden costs and make better, verifiable decisions.</span></div>
+   <div class="feature"><span class="feature-no">02 / DISCOVER</span><strong>Evidence cards</strong><span>After every choice, a short learning card explains the issue and identifies the institutional source.</span></div>
+   <div class="feature"><span class="feature-no">03 / REPORT</span><strong>Printable audit</strong><span>The final report card shows strengths, weaknesses and every decision made across the supply chain.</span></div>
+  </div>
+  <div class="mode-grid">
+   <button class="mode" data-mode="sprint"><div class="mode-image">${imageTag(VISUALS["The Everyday T-Shirt"].image,"Fashion classroom sprint")}</div><span class="mode-badge hot">Fast route</span><div class="mode-copy"><h3>Classroom sprint</h3><p>Three products, eighteen decisions. A focused introduction for lessons, workshops and public events.</p><span class="meta">≈ 10 minutes · 18 choices</span></div></button>
+   <button class="mode" data-mode="full"><div class="mode-image">${imageTag(VISUALS.hero.image,"Full fashion supply-chain challenge")}</div><span class="mode-badge">Showcase route</span><div class="mode-copy"><h3>Full supply-chain challenge</h3><p>Six products, thirty-six decisions. A visual showcase edition for deeper learning and stakeholder presentations.</p><span class="meta">≈ 20 minutes · 36 choices</span></div></button>
+  </div>
+  <div class="visual-credit">Editorial photography is loaded from Unsplash. Replaceable with project-specific photography at any time.</div>
+ </section>`;
+ document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>start(b.dataset.mode)));
+}
+function start(mode){ state={screen:"collection",mode,garments:mode==="sprint"?GARMENTS.slice(0,3):GARMENTS,gi:0,si:0,scores:{planet:50,people:50,circularity:50,transparency:50,profit:0},log:[]}; render(); }
+function collection(){ const g=garment(),v=art(g); app.innerHTML=`<section class="collection-cover">
+ <div class="collection-frame">
+  <div class="collection-image">${imageTag(v.image,g.name)}<div class="collection-number">0${state.gi+1}</div></div>
+  <div class="collection-panel"><div class="collection-tag">Collection ${state.gi+1} of ${state.garments.length} · ${state.mode==="sprint"?"classroom sprint":"full challenge"}</div><h2>${g.name}</h2><div class="order">${g.order}</div><p class="collection-blurb">${v.blurb}</p><div class="hotspots">${hotspotHTML(v.hotspots)}</div><div class="mission-line"><strong>Your mission:</strong> ${v.mission}</div><div class="collection-actions"><button class="primary" id="enterBtn">Enter this collection →</button></div></div>
+ </div>
+ <div class="visual-credit">Visual chapter opener · ${v.label}</div>
+ </section>`; document.getElementById("enterBtn").addEventListener("click",()=>{state.screen="playing";render();}); }
+function playing(){ const g=garment(),st=currentStage(),v=art(g); app.innerHTML=`<section class="game">
+ <div class="collection-head compact"><div class="mini-product">${imageTag(v.image,g.name)}</div><div><div class="collection-tag">Collection ${state.gi+1} of ${state.garments.length} · Decision ${doneStages()+1} of ${totalStages()}</div><h2>${g.name}</h2><div class="order">${g.order}</div><div class="progress">${pipsHTML()}</div></div></div>
+ <div class="game-layout"><aside class="question-photo">${imageTag(v.image,g.name)}<div class="question-photo-copy"><div class="stage-icon">${iconFor(st.title)}</div><strong>${st.title}</strong><span>${v.hotspots.join(" · ")}</span></div></aside><div class="question-panel">
+ <div class="question"><div class="eyebrow">Supply-chain decision</div><h3>${st.prompt}</h3><p>${st.context}</p></div>
+ <div class="options">${st.options.map((o,i)=>`<button class="option" data-index="${i}"><div class="option-index">Option 0${i+1}</div><div class="option-name">${o.label}</div><div class="option-sub">${o.sub}</div><div class="deltas">${deltasHTML(o.delta)}</div></button>`).join("")}</div></div></div>
+ </section>`;
+ document.querySelectorAll(".option").forEach(b=>b.addEventListener("click",()=>choose(+b.dataset.index)));
+}
+function choose(i){ const g=garment(),st=currentStage(),o=st.options[i]; Object.keys(state.scores).forEach(k=>{ state.scores[k]=k==="profit"?state.scores[k]+o.delta[k]:clamp(state.scores[k]+o.delta[k]); }); state.log.push({garment:g.name,stage:st.title,choice:o.label,delta:o.delta}); state.screen="reveal"; state.reveal=o; render(); }
+function reveal(){ const o=state.reveal,g=garment(),v=art(g); app.innerHTML=`<section class="reveal"><div class="reveal-layout"><div class="reveal-photo">${imageTag(v.image,g.name)}<div class="reveal-photo-copy"><div class="eyebrow">${v.label}</div><strong>${g.name}</strong></div></div><div class="reveal-card"><div class="eyebrow">The hidden cost</div><h2>${o.label}</h2><p class="fact">${o.fact}</p><div class="source-tag">Learning source: <strong>${o.source}</strong></div><div class="deltas">${deltasHTML(o.delta)}</div><div class="reveal-actions"><button class="primary" id="nextBtn">${doneStages()+1<totalStages()?"Next decision →":"See my report card →"}</button><span class="decision-count">${doneStages()+1} / ${totalStages()} decisions completed</span></div></div></div></section>`; document.getElementById("nextBtn").addEventListener("click",advance); }
+function advance(){ if(state.si+1<garment().stages.length){state.si++;state.screen="playing";} else if(state.gi+1<state.garments.length){state.gi++;state.si=0;state.screen="collection";} else {state.screen="report";} render(); }
+function verdict(){ const values=["planet","people","circularity","transparency"].map(metricScore), eco=values.reduce((a,b)=>a+b,0)/values.length, p=metricScore("profit");
+ if(eco>=72&&p>=47) return ["The Systems Pioneer","You made sustainability operational — not ornamental.","Your collection combines commercial viability with evidence, worker wellbeing and circular design. You treated sustainability as a system of decisions rather than a single material swap."];
+ if(p>=72&&eco<46) return ["The Extraction Optimiser","The margin is visible. The real bill is not.","Your brand generated strong short-term profit while shifting too many costs onto workers, communities and the environment. The next collection needs a redesign, not a greener slogan."];
+ if(eco>=69&&p<36) return ["The Idealist Under Pressure","Strong values need a durable business model.","You made ambitious impact choices but left too little commercial resilience. The task now is to preserve your principles while building services, pricing and customer loyalty that can support them."];
+ if(eco>=56&&p>=42) return ["The Responsible Pragmatist","A credible collection with room to become bolder.","You balanced business reality with meaningful improvements. Your weakest indicator now shows where the next investment should go."];
+ return ["The Greenwashing Risk Zone","Good intentions are not yet a strategy.","Your decisions do not form a coherent model. Some improvements are cancelled out by weak sourcing, disposable sales rhythms or claims that are stronger than the evidence behind them."];
+}
+function strategy(){ const entries=["planet","people","circularity","transparency"].map(k=>[k,metricScore(k)]).sort((a,b)=>a[1]-b[1]); const k=entries[0][0]; return {
+ planet:"Prioritise fibre selection, chemical management, production planning and low-impact logistics. Start by identifying the two largest environmental hotspots in each product.",
+ people:"Strengthen purchasing practices, worker voice and corrective-action funding. Do not treat social audits as a one-off badge.",
+ circularity:"Design for longer use first: durability, repairability, modularity and reuse. Recycling is important, but it cannot rescue a disposable product model.",
+ transparency:"Replace broad claims with evidence: supplier information, certificates, care guidance, measurable targets and honest explanations of remaining limits."
+ }[k]; }
+function reportBars(){ return METRICS.map(([key,label,color])=>`<div class="report-bar"><div class="bar-top"><strong style="color:${color}">${label}</strong><span class="bar-score">${metricScore(key)}<small>/100</small></span></div><div class="track"><div class="fill" style="width:${metricScore(key)}%;background:${color}"></div></div><small>${key==="profit"?"Illustrative net margin: "+money(state.scores.profit):({planet:"Water · materials · climate · chemistry",people:"Wages · safety · access · supplier relations",circularity:"Durability · repair · reuse · recovery",transparency:"Evidence · traceability · honest claims"}[key])}</small></div>`).join(""); }
+function auditRows(){ return state.log.map((x,i)=>`<tr><td>${i+1}</td><td><strong>${x.garment}</strong><br><small>${x.stage}</small></td><td>${x.choice}</td><td>${METRICS.map(([k,l,c])=>`<span style="color:${c};white-space:nowrap">${l}: ${fmtDelta(k,x.delta[k])}</span>`).join("<br>")}</td></tr>`).join(""); }
+function report(){ const [name,line,body]=verdict(); app.innerHTML=`<section class="report"><div class="report-visual">${imageTag(VISUALS.hero.image,"Fashion collection report")}<div class="report-visual-copy"><div class="eyebrow">Collection completed</div><strong>Your brand has a footprint.</strong></div></div><div class="eyebrow">Socio-environmental report card</div><h2>${name}</h2><p class="report-line">${line}</p>
+ <div class="report-grid"><div class="panel"><h3>Your collection dashboard</h3>${reportBars()}</div><div class="panel"><h3>Strategic reading</h3><p class="report-body">${body}</p><div class="recommend"><strong>Priority for the next collection:</strong><br>${strategy()}</div></div></div>
+ <div class="report-actions"><button class="primary" onclick="window.print()">Print report card</button><button class="secondary audit-toggle" id="auditBtn">Show complete decision audit</button><button class="secondary" id="newBtn">Design a new collection</button></div>
+ <div class="audit-wrap hide" id="audit"><h3>Complete decision audit</h3><table><thead><tr><th>#</th><th>Product and stage</th><th>Your choice</th><th>Impact movement</th></tr></thead><tbody>${auditRows()}</tbody></table></div>
+ </section>`;
+ document.getElementById("auditBtn").addEventListener("click",()=>{const a=document.getElementById("audit"),b=document.getElementById("auditBtn");a.classList.toggle("hide");b.textContent=a.classList.contains("hide")?"Show complete decision audit":"Hide complete decision audit";});
+ document.getElementById("newBtn").addEventListener("click",restart);
+}
+function restart(){ state={screen:"intro",mode:"full",garments:[],gi:0,si:0,scores:{planet:50,people:50,circularity:50,transparency:50,profit:0},log:[]}; render(); }
+function render(){ updateChrome(); ({intro,collection,playing,reveal,report}[state.screen])(); window.scrollTo({top:0,behavior:"smooth"}); }
+
+document.getElementById("aboutBtn").addEventListener("click",()=>document.getElementById("aboutModal").showModal());
+document.getElementById("sourcesBtn").addEventListener("click",()=>document.getElementById("sourcesModal").showModal());
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>document.getElementById(b.dataset.close).close()));
+restartTop.addEventListener("click",restart);
+render();
+</script>
+</body>
+</html>
